@@ -1,0 +1,45 @@
+DEPLOYMENT STEPS:
+
+1. CREATE GITHUB REPO:
+   - Go to: https://github.com/new
+   - Name: portfolio
+   - Keep it public
+   - Don't initialize with README
+   - Click "Create repository"
+
+2. PUSH CODE TO GITHUB:
+   cd /Users/apple/Documents/portfolio
+   git remote add origin https://github.com/YOUR_USERNAME/portfolio.git
+   git push -u origin main
+
+3. DEPLOY BACKEND (Render):
+   - Go to: https://render.com
+   - Sign up with GitHub
+   - Click "New +" → "Web Service"
+   - Select your portfolio repo
+   - Settings:
+     * Name: portfolio-backend
+     * Root Directory: backend
+     * Build Command: pip install -r requirements.txt
+     * Start Command: python app.py
+   - Click "Create Web Service"
+   - COPY YOUR BACKEND URL (e.g., https://portfolio-backend-xxxx.onrender.com)
+
+4. DEPLOY FRONTEND (Netlify):
+   - Go to: https://app.netlify.com
+   - Sign up with GitHub
+   - Click "Add new site" → "Import an existing project"
+   - Choose GitHub → Select portfolio repo
+   - Settings:
+     * Base directory: frontend
+     * Build command: npm run build
+     * Publish directory: frontend/build
+   - Click "Add environment variables"
+     * Key: REACT_APP_API_URL
+     * Value: YOUR_RENDER_BACKEND_URL (from step 3)
+   - Click "Deploy site"
+
+5. DONE!
+   Your site will be live at: https://YOUR-SITE.netlify.app
+
+IMPORTANT: Replace YOUR_USERNAME with your GitHub username in step 2
