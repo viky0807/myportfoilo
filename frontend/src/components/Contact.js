@@ -8,7 +8,8 @@ function Contact({ profile }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await axios.post('http://localhost:5001/api/contact', form);
+    const API = process.env.REACT_APP_API_URL || 'http://localhost:5001';
+    await axios.post(`${API}/api/contact`, form);
     setSuccess(true);
     setForm({ name: '', email: '', message: '' });
     setTimeout(() => setSuccess(false), 3000);

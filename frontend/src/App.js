@@ -9,7 +9,7 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import './App.css';
 
-const API = 'http://localhost:5001/api';
+const API = process.env.REACT_APP_API_URL || 'http://localhost:5001/api';
 
 function App() {
   const [data, setData] = useState({ profile: null, skills: [], experience: [], projects: [] });
