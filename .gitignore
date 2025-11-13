@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.pyc
+*.db
+backend.log
+frontend/build/
+.env
+.DS_Store
